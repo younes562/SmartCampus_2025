@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groupes d'Étude - SmartCampus</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <i class="fas fa-graduation-cap me-2"></i>
+                SmartCampus
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="../index.html">Accueil</a>
+                <a class="nav-link" href="schedule.html">Emploi du Temps</a>
+                <a class="nav-link" href="budget.html">Budget</a>
+                <a class="nav-link active" href="groups.html">Groupes</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="bg-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h1 class="h3 mb-0">
+                        <i class="fas fa-users text-info me-2"></i>
+                        Groupes d'Étude
+                    </h1>
+                    <p class="text-muted mb-0">Trouvez et rejoignez des groupes d'étude avec l'IA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <!-- Quick Actions -->
+        <div class="row mb-4">
+            <div class="col-md-8">
+                <div class="card bg-gradient-primary text-white">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-robot me-2"></i>
+                            Matching IA Intelligent
+                        </h5>
+                        <p class="card-text">
+                            Laissez notre IA vous proposer les groupes d'étude les plus adaptés à votre profil, 
+                            emploi du temps et objectifs d'apprentissage.
+                        </p>
+                        <button class="btn btn-light" id="aiMatchingBtn">
+                            <i class="fas fa-magic me-2"></i>Lancer le matching IA
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Créer un Groupe</h5>
+                        <p class="card-text">Créez votre propre groupe d'étude</p>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createGroupModal">
+                            <i class="fas fa-plus me-2"></i>Créer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Groups -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-user-friends me-2"></i>
+                            Mes Groupes
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row" id="myGroupsContainer">
+                            <!-- My groups will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Recommendations -->
+        <div class="row mb-4" id="aiRecommendationsSection" style="display: none;">
+            <div class="col-12">
+                <div class="card border-info">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-lightbulb me-2"></i>
+                            Recommandations IA
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row" id="aiRecommendationsContainer">
+                            <!-- AI recommendations will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Available Groups -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-search me-2"></i>
+                            Groupes Disponibles
+                        </h5>
+                        <div class="input-group" style="width: 300px;">
+                            <input type="text" class="form-control" placeholder="Rechercher..." id="searchGroups">
+                            <button class="btn btn-outline-secondary" type="button" id="searchBtn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- Filters -->
+                        <div class="row mb-3">
+                            <div class="col-md-3">
+                                <select class="form-select" id="subjectFilter">
+                                    <option value="">Toutes les matières</option>
+                                    <option value="mathematiques">Mathématiques</option>
+                                    <option value="physique">Physique</option>
+                                    <option value="informatique">Informatique</option>
+                                    <option value="anglais">Anglais</option>
+                                    <option value="histoire">Histoire</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="levelFilter">
+                                    <option value="">Tous les niveaux</option>
+                                    <option value="L1">Licence 1</option>
+                                    <option value="L2">Licence 2</option>
+                                    <option value="L3">Licence 3</option>
+                                    <option value="M1">Master 1</option>
+                                    <option value="M2">Master 2</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="sizeFilter">
+                                    <option value="">Toutes les tailles</option>
+                                    <option value="small">2-3 personnes</option>
+                                    <option value="medium">4-6 personnes</option>
+                                    <option value="large">7+ personnes</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <button class="btn btn-outline-primary w-100" id="resetFiltersBtn">
+                                    <i class="fas fa-undo me-2"></i>Réinitialiser
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="row" id="availableGroupsContainer">
+                            <!-- Available groups will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Group Modal -->
+    <div class="modal fade" id="createGroupModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Créer un Groupe d'Étude</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="createGroupForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="groupName" class="form-label">Nom du groupe</label>
+                                    <input type="text" class="form-control" id="groupName" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="groupSubject" class="form-label">Matière</label>
+                                    <select class="form-select" id="groupSubject" required>
+                                        <option value="">Sélectionner une matière</option>
+                                        <option value="mathematiques">Mathématiques</option>
+                                        <option value="physique">Physique</option>
+                                        <option value="informatique">Informatique</option>
+                                        <option value="anglais">Anglais</option>
+                                        <option value="histoire">Histoire</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="groupLevel" class="form-label">Niveau</label>
+                                    <select class="form-select" id="groupLevel" required>
+                                        <option value="">Sélectionner un niveau</option>
+                                        <option value="L1">Licence 1</option>
+                                        <option value="L2">Licence 2</option>
+                                        <option value="L3">Licence 3</option>
+                                        <option value="M1">Master 1</option>
+                                        <option value="M2">Master 2</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="groupMaxMembers" class="form-label">Nombre maximum de membres</label>
+                                    <select class="form-select" id="groupMaxMembers" required>
+                                        <option value="3">3 personnes</option>
+                                        <option value="4">4 personnes</option>
+                                        <option value="5">5 personnes</option>
+                                        <option value="6">6 personnes</option>
+                                        <option value="8">8 personnes</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="groupDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="groupDescription" rows="3" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="groupGoals" class="form-label">Objectifs d'apprentissage</label>
+                            <textarea class="form-control" id="groupGoals" rows="2" placeholder="Ex: Préparer l'examen final, améliorer les notes..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Préférences de rencontre</label>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="meetingOnline">
+                                        <label class="form-check-label" for="meetingOnline">
+                                            En ligne
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="meetingInPerson">
+                                        <label class="form-check-label" for="meetingInPerson">
+                                            En présentiel
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="meetingWeekends">
+                                        <label class="form-check-label" for="meetingWeekends">
+                                            Week-ends
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="meetingEvenings">
+                                        <label class="form-check-label" for="meetingEvenings">
+                                            Soirées
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" form="createGroupForm" class="btn btn-primary">Créer le Groupe</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Group Details Modal -->
+    <div class="modal fade" id="groupDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="groupDetailsTitle">Détails du Groupe</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="groupDetailsBody">
+                    <!-- Group details will be populated by JavaScript -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                    <button type="button" class="btn btn-primary" id="joinGroupBtn">Rejoindre le Groupe</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../js/script.js"></script>
+    <script>
+        // Groups Manager
+        class GroupsManager {
+            constructor() {
+                this.currentUser = {
+                    id: 1,
+                    name: 'Marie Dupont',
+                    level: 'L3',
+                    subjects: ['mathematiques', 'physique', 'informatique'],
+                    studyPreferences: ['online', 'evenings'],
+                    goals: ['improve_grades', 'exam_prep']
+                };
+                this.myGroups = [];
+                this.availableGroups = this.loadSampleGroups();
+                this.aiRecommendations = [];
+                this.init();
+            }
+
+            init() {
+                this.renderMyGroups();
+                this.renderAvailableGroups();
+                this.setupEventListeners();
+            }
+
+            loadSampleGroups() {
+                return [
+                    {
+                        id: 1,
+                        name: 'Mathématiques Avancées',
+                        subject: 'mathematiques',
+                        level: 'L3',
+                        description: 'Groupe pour réviser les mathématiques avancées ensemble',
+                        goals: 'Préparer l\'examen final et améliorer la compréhension des concepts',
+                        maxMembers: 5,
+                        currentMembers: 3,
+                        members: [
+                            { id: 2, name: 'Pierre Martin', level: 'L3' },
+                            { id: 3, name: 'Sophie Leroy', level: 'L3' },
+                            { id: 4, name: 'Thomas Dubois', level: 'L3' }
+                        ],
+                        meetingPreferences: ['online', 'evenings'],
+                        createdAt: '2025-01-10',
+                        isActive: true,
+                        aiScore: 95
+                    },
+                    {
+                        id: 2,
+                        name: 'Physique Expérimentale',
+                        subject: 'physique',
+                        level: 'L3',
+                        description: 'Groupe pour les travaux pratiques et expériences de physique',
+                        goals: 'Améliorer la compréhension pratique de la physique',
+                        maxMembers: 4,
+                        currentMembers: 2,
+                        members: [
+                            { id: 5, name: 'Alice Bernard', level: 'L3' },
+                            { id: 6, name: 'Lucas Moreau', level: 'L3' }
+                        ],
+                        meetingPreferences: ['in_person', 'weekends'],
+                        createdAt: '2025-01-12',
+                        isActive: true,
+                        aiScore: 87
+                    },
+                    {
+                        id: 3,
+                        name: 'Programmation Python',
+                        subject: 'informatique',
+                        level: 'L2',
+                        description: 'Apprentissage collaboratif de Python pour débutants',
+                        goals: 'Maîtriser les bases de la programmation Python',
+                        maxMembers: 6,
+                        currentMembers: 4,
+                        members: [
+                            { id: 7, name: 'Emma Petit', level: 'L2' },
+                            { id: 8, name: 'Noah Roux', level: 'L2' },
+                            { id: 9, name: 'Léa Garnier', level: 'L2' },
+                            { id: 10, name: 'Hugo Blanc', level: 'L2' }
+                        ],
+                        meetingPreferences: ['online', 'evenings'],
+                        createdAt: '2025-01-08',
+                        isActive: true,
+                        aiScore: 78
+                    },
+                    {
+                        id: 4,
+                        name: 'Anglais Conversationnel',
+                        subject: 'anglais',
+                        level: 'L1',
+                        description: 'Pratique de l\'anglais oral entre étudiants',
+                        goals: 'Améliorer l\'expression orale en anglais',
+                        maxMembers: 5,
+                        currentMembers: 5,
+                        members: [
+                            { id: 11, name: 'Julie Faure', level: 'L1' },
+                            { id: 12, name: 'Maxime Guerin', level: 'L1' },
+                            { id: 13, name: 'Camille Lefevre', level: 'L1' },
+                            { id: 14, name: 'Baptiste Mercier', level: 'L1' },
+                            { id: 15, name: 'Manon Girard', level: 'L1' }
+                        ],
+                        meetingPreferences: ['online', 'weekends'],
+                        createdAt: '2025-01-05',
+                        isActive: true,
+                        aiScore: 65
+                    }
+                ];
+            }
+
+            renderMyGroups() {
+                const container = document.getElementById('myGroupsContainer');
+                
+                if (this.myGroups.length === 0) {
+                    container.innerHTML = `
+                        <div class="col-12">
+                            <div class="text-center py-4">
+                                <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                                <h5 class="text-muted">Vous n'avez pas encore rejoint de groupe</h5>
+                                <p class="text-muted">Utilisez le matching IA ou parcourez les groupes disponibles pour commencer!</p>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = this.myGroups.map(group => this.createGroupCard(group, true)).join('');
+                }
+            }
+
+            renderAvailableGroups() {
+                const container = document.getElementById('availableGroupsContainer');
+                const filteredGroups = this.filterGroups(this.availableGroups);
+                
+                container.innerHTML = filteredGroups.map(group => this.createGroupCard(group, false)).join('');
+            }
+
+            renderAIRecommendations() {
+                const container = document.getElementById('aiRecommendationsContainer');
+                const section = document.getElementById('aiRecommendationsSection');
+                
+                if (this.aiRecommendations.length > 0) {
+                    section.style.display = 'block';
+                    container.innerHTML = this.aiRecommendations.map(group => 
+                        this.createGroupCard(group, false, true)
+                    ).join('');
+                } else {
+                    section.style.display = 'none';
+                }
+            }
+
+            createGroupCard(group, isMyGroup = false, isRecommendation = false) {
+                const isFull = group.currentMembers >= group.maxMembers;
+                const isUserMember = this.myGroups.some(g => g.id === group.id);
+                
+                return `
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <div class="card h-100 ${isRecommendation ? 'border-info' : ''}">
+                            ${isRecommendation ? '<div class="card-header bg-info text-white text-center"><small><i class="fas fa-star me-1"></i>Recommandé IA - ' + group.aiScore + '%</small></div>' : ''}
+                            <div class="card-body">
+                                <h6 class="card-title">${group.name}</h6>
+                                <p class="card-text small">${group.description}</p>
+                                <div class="mb-2">
+                                    <span class="badge bg-primary">${this.getSubjectIcon(group.subject)} ${this.getSubjectName(group.subject)}</span>
+                                    <span class="badge bg-secondary">${group.level}</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">
+                                        <i class="fas fa-users me-1"></i>
+                                        ${group.currentMembers}/${group.maxMembers}
+                                    </small>
+                                    ${isMyGroup ? 
+                                        `<button class="btn btn-sm btn-outline-primary" onclick="groupsManager.viewGroupDetails(${group.id})">
+                                            <i class="fas fa-eye"></i>
+                                        </button>` :
+                                        isFull ? 
+                                            `<button class="btn btn-sm btn-secondary" disabled>Complet</button>` :
+                                            isUserMember ?
+                                                `<button class="btn btn-sm btn-success" disabled>Membre</button>` :
+                                                `<button class="btn btn-sm btn-primary" onclick="groupsManager.viewGroupDetails(${group.id})">
+                                                    <i class="fas fa-info-circle"></i>
+                                                </button>`
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            getSubjectIcon(subject) {
+                const icons = {
+                    mathematiques: '📐',
+                    physique: '⚛️',
+                    informatique: '💻',
+                    anglais: '🇬🇧',
+                    histoire: '📚'
+                };
+                return icons[subject] || '📖';
+            }
+
+            getSubjectName(subject) {
+                const names = {
+                    mathematiques: 'Mathématiques',
+                    physique: 'Physique',
+                    informatique: 'Informatique',
+                    anglais: 'Anglais',
+                    histoire: 'Histoire'
+                };
+                return names[subject] || subject;
+            }
+
+            filterGroups(groups) {
+                const subjectFilter = document.getElementById('subjectFilter').value;
+                const levelFilter = document.getElementById('levelFilter').value;
+                const sizeFilter = document.getElementById('sizeFilter').value;
+                const searchTerm = document.getElementById('searchGroups').value.toLowerCase();
+
+                return groups.filter(group => {
+                    const matchesSubject = !subjectFilter || group.subject === subjectFilter;
+                    const matchesLevel = !levelFilter || group.level === levelFilter;
+                    const matchesSize = !sizeFilter || this.matchesSize(group, sizeFilter);
+                    const matchesSearch = !searchTerm || 
+                        group.name.toLowerCase().includes(searchTerm) ||
+                        group.description.toLowerCase().includes(searchTerm);
+                    
+                    return matchesSubject && matchesLevel && matchesSize && matchesSearch;
+                });
+            }
+
+            matchesSize(group, sizeFilter) {
+                switch (sizeFilter) {
+                    case 'small':
+                        return group.maxMembers <= 3;
+                    case 'medium':
+                        return group.maxMembers >= 4 && group.maxMembers <= 6;
+                    case 'large':
+                        return group.maxMembers >= 7;
+                    default:
+                        return true;
+                }
+            }
+
+            setupEventListeners() {
+                // Create group form
+                document.getElementById('createGroupForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.createGroup();
+                });
+
+                // AI Matching
+                document.getElementById('aiMatchingBtn').addEventListener('click', () => {
+                    this.performAIMatching();
+                });
+
+                // Filters
+                document.getElementById('subjectFilter').addEventListener('change', () => {
+                    this.renderAvailableGroups();
+                });
+                document.getElementById('levelFilter').addEventListener('change', () => {
+                    this.renderAvailableGroups();
+                });
+                document.getElementById('sizeFilter').addEventListener('change', () => {
+                    this.renderAvailableGroups();
+                });
+
+                // Search
+                document.getElementById('searchGroups').addEventListener('input', () => {
+                    this.renderAvailableGroups();
+                });
+
+                // Reset filters
+                document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+                    document.getElementById('subjectFilter').value = '';
+                    document.getElementById('levelFilter').value = '';
+                    document.getElementById('sizeFilter').value = '';
+                    document.getElementById('searchGroups').value = '';
+                    this.renderAvailableGroups();
+                });
+            }
+
+            createGroup() {
+                const newGroup = {
+                    id: Date.now(),
+                    name: document.getElementById('groupName').value,
+                    subject: document.getElementById('groupSubject').value,
+                    level: document.getElementById('groupLevel').value,
+                    description: document.getElementById('groupDescription').value,
+                    goals: document.getElementById('groupGoals').value,
+                    maxMembers: parseInt(document.getElementById('groupMaxMembers').value),
+                    currentMembers: 1,
+                    members: [this.currentUser],
+                    meetingPreferences: this.getMeetingPreferences(),
+                    createdAt: new Date().toISOString().split('T')[0],
+                    isActive: true,
+                    aiScore: 0
+                };
+
+                this.myGroups.push(newGroup);
+                this.availableGroups.push(newGroup);
+                
+                this.renderMyGroups();
+                this.renderAvailableGroups();
+
+                // Close modal and reset form
+                bootstrap.Modal.getInstance(document.getElementById('createGroupModal')).hide();
+                document.getElementById('createGroupForm').reset();
+
+                showToast('Groupe créé avec succès!', 'success');
+            }
+
+            getMeetingPreferences() {
+                const preferences = [];
+                if (document.getElementById('meetingOnline').checked) preferences.push('online');
+                if (document.getElementById('meetingInPerson').checked) preferences.push('in_person');
+                if (document.getElementById('meetingWeekends').checked) preferences.push('weekends');
+                if (document.getElementById('meetingEvenings').checked) preferences.push('evenings');
+                return preferences;
+            }
+
+            performAIMatching() {
+                showLoading();
+                
+                // Simulate AI processing
+                setTimeout(() => {
+                    this.aiRecommendations = this.calculateAIRecommendations();
+                    this.renderAIRecommendations();
+                    hideLoading();
+                    
+                    showToast(`${this.aiRecommendations.length} groupes recommandés par l'IA!`, 'success');
+                }, 2000);
+            }
+
+            calculateAIRecommendations() {
+                // Simulate AI matching algorithm
+                const scored = this.availableGroups.map(group => {
+                    let score = 0;
+                    
+                    // Subject compatibility
+                    if (this.currentUser.subjects.includes(group.subject)) {
+                        score += 40;
+                    }
+                    
+                    // Level compatibility
+                    if (group.level === this.currentUser.level) {
+                        score += 30;
+                    }
+                    
+                    // Meeting preferences
+                    const commonPreferences = group.meetingPreferences.filter(pref => 
+                        this.currentUser.studyPreferences.includes(pref)
+                    );
+                    score += commonPreferences.length * 10;
+                    
+                    // Group size preference (not full)
+                    if (group.currentMembers < group.maxMembers) {
+                        score += 15;
+                    }
+                    
+                    // Activity level
+                    if (group.isActive) {
+                        score += 5;
+                    }
+                    
+                    return { ...group, aiScore: score };
+                });
+
+                return scored
+                    .filter(group => group.aiScore >= 70)
+                    .sort((a, b) => b.aiScore - a.aiScore)
+                    .slice(0, 3);
+            }
+
+            viewGroupDetails(groupId) {
+                const group = this.availableGroups.find(g => g.id === groupId);
+                if (!group) return;
+
+                const modal = document.getElementById('groupDetailsModal');
+                const title = document.getElementById('groupDetailsTitle');
+                const body = document.getElementById('groupDetailsBody');
+                const joinBtn = document.getElementById('joinGroupBtn');
+
+                title.textContent = group.name;
+                body.innerHTML = `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Informations Générales</h6>
+                            <p><strong>Matière:</strong> ${this.getSubjectIcon(group.subject)} ${this.getSubjectName(group.subject)}</p>
+                            <p><strong>Niveau:</strong> ${group.level}</p>
+                            <p><strong>Membres:</strong> ${group.currentMembers}/${group.maxMembers}</p>
+                            <p><strong>Créé le:</strong> ${new Date(group.createdAt).toLocaleDateString('fr-FR')}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Préférences de Rencontre</h6>
+                            <p>${group.meetingPreferences.map(pref => this.getMeetingPreferenceText(pref)).join(', ')}</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <h6>Description</h6>
+                            <p>${group.description}</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <h6>Objectifs</h6>
+                            <p>${group.goals}</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <h6>Membres</h6>
+                            <div class="row">
+                                ${group.members.map(member => `
+                                    <div class="col-md-4 mb-2">
+                                        <div class="card">
+                                            <div class="card-body text-center py-2">
+                                                <small><strong>${member.name}</strong><br>${member.level}</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                const isUserMember = this.myGroups.some(g => g.id === group.id);
+                const isFull = group.currentMembers >= group.maxMembers;
+                
+                if (isUserMember) {
+                    joinBtn.textContent = 'Membre';
+                    joinBtn.className = 'btn btn-success';
+                    joinBtn.disabled = true;
+                } else if (isFull) {
+                    joinBtn.textContent = 'Groupe Complet';
+                    joinBtn.className = 'btn btn-secondary';
+                    joinBtn.disabled = true;
+                } else {
+                    joinBtn.textContent = 'Rejoindre le Groupe';
+                    joinBtn.className = 'btn btn-primary';
+                    joinBtn.disabled = false;
+                    joinBtn.onclick = () => this.joinGroup(group.id);
+                }
+
+                new bootstrap.Modal(modal).show();
+            }
+
+            getMeetingPreferenceText(preference) {
+                const texts = {
+                    online: 'En ligne',
+                    in_person: 'En présentiel',
+                    weekends: 'Week-ends',
+                    evenings: 'Soirées'
+                };
+                return texts[preference] || preference;
+            }
+
+            joinGroup(groupId) {
+                const group = this.availableGroups.find(g => g.id === groupId);
+                if (!group || group.currentMembers >= group.maxMembers) return;
+
+                // Add user to group
+                group.members.push(this.currentUser);
+                group.currentMembers++;
+
+                // Add to my groups
+                this.myGroups.push(group);
+
+                // Update displays
+                this.renderMyGroups();
+                this.renderAvailableGroups();
+
+                // Close modal
+                bootstrap.Modal.getInstance(document.getElementById('groupDetailsModal')).hide();
+
+                showToast(`Vous avez rejoint le groupe "${group.name}"!`, 'success');
+            }
+        }
+
+        // Initialize Groups Manager
+        let groupsManager;
+        document.addEventListener('DOMContentLoaded', () => {
+            groupsManager = new GroupsManager();
+        });
+    </script>
+</body>
+</html>

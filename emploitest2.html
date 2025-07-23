@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Téléchargement Emploi du Temps - Faculté</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.1; }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-shadow: 0 3px 6px rgba(0,0,0,0.3);
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .university-name {
+            font-size: 1.1em;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .form-section {
+            padding: 50px 40px;
+            background: white;
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+            font-size: 2.2em;
+            font-weight: 600;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-group label .icon {
+            margin-right: 8px;
+            font-size: 1.2em;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 18px 20px;
+            border: 2px solid #e1e8ed;
+            border-radius: 15px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><path fill="%23667eea" d="M6 9L1.5 4.5h9L6 9z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 12px;
+            cursor: pointer;
+        }
+
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-group select option {
+            padding: 12px;
+            background: white;
+            color: #333;
+        }
+
+        .required {
+            color: #e74c3c;
+            margin-left: 5px;
+        }
+
+        .download-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid #e1e8ed;
+        }
+
+        .download-title {
+            font-size: 1.8em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .download-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px 35px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .download-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .download-btn.excel {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+        }
+
+        .download-btn.excel:hover {
+            box-shadow: 0 15px 35px rgba(40, 167, 69, 0.4);
+        }
+
+        .download-btn.word {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            box-shadow: 0 8px 25px rgba(0, 123, 255, 0.3);
+        }
+
+        .download-btn.word:hover {
+            box-shadow: 0 15px 35px rgba(0, 123, 255, 0.4);
+        }
+
+        .download-btn.image {
+            background: linear-gradient(135deg, #fd7e14 0%, #e63946 100%);
+            box-shadow: 0 8px 25px rgba(253, 126, 20, 0.3);
+        }
+
+        .download-btn.image:hover {
+            box-shadow: 0 15px 35px rgba(253, 126, 20, 0.4);
+        }
+
+        .download-btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .info-section {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .info-title {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .info-text {
+            font-size: 1.1em;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .error-message {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-weight: 500;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-weight: 500;
+            text-align: center;
+            display: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .academic-year {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 15px;
+            border-left: 5px solid #2196f3;
+        }
+
+        .academic-year h3 {
+            color: #1976d2;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .academic-year p {
+            color: #424242;
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .download-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .download-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .header h1 {
+                font-size: 2.2em;
+            }
+            
+            .form-section {
+                padding: 30px 20px;
+            }
+        }
+
+        .format-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .format-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .format-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .format-card h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .format-card p {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>📅 Emploi du Temps</h1>
+                <p>Téléchargement des plannings académiques</p>
+                <div class="university-name">Faculté des Sciences et Technologies</div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2 class="form-title">Sélection de votre formation</h2>
+            
+            <div class="academic-year">
+                <h3>🎓 Année Académique</h3>
+                <p>2024-2025</p>
+            </div>
+
+            <form id="scheduleForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="filiere">
+                            <span class="icon">🎯</span>
+                            Filière <span class="required">*</span>
+                        </label>
+                        <select id="filiere" name="filiere" required>
+                            <option value="">Sélectionnez votre filière</option>
+                            <option value="informatique">Informatique</option>
+                            <option value="mathematiques">Mathématiques</option>
+                            <option value="physique">Physique</option>
+                            <option value="chimie">Chimie</option>
+                            <option value="biologie">Biologie</option>
+                            <option value="economie">Sciences Économiques</option>
+                            <option value="gestion">Gestion</option>
+                            <option value="litterature">Littérature</option>
+                            <option value="droit">Droit</option>
+                            <option value="medecine">Médecine</option>
+                            <option value="architecture">Architecture</option>
+                            <option value="ingenierie">Ingénierie</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="annee">
+                            <span class="icon">📚</span>
+                            Année d'étude <span class="required">*</span>
+                        </label>
+                        <select id="annee" name="annee" required>
+                            <option value="">Sélectionnez l'année</option>
+                            <option value="1">1ère année (L1)</option>
+                            <option value="2">2ème année (L2)</option>
+                            <option value="3">3ème année (L3)</option>
+                            <option value="4">4ème année (M1)</option>
+                            <option value="5">5ème année (M2)</option>
+                            <option value="6">6ème année (Doctorat)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="semestre">
+                            <span class="icon">📖</span>
+                            Semestre <span class="required">*</span>
+                        </label>
+                        <select id="semestre" name="semestre" required>
+                            <option value="">Sélectionnez le semestre</option>
+                            <option value="1">Semestre 1 (Septembre - Janvier)</option>
+                            <option value="2">Semestre 2 (Février - Juin)</option>
+                            <option value="3">Semestre d'été (Juillet - Août)</option>
+                        </select>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="download-section">
+            <h3 class="download-title">🔽 Télécharger votre emploi du temps</h3>
+            
+            <div class="error-message" id="errorMessage"></div>
+            <div class="success-message" id="successMessage"></div>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Génération de votre emploi du temps...</p>
+            </div>
+
+            <div class="download-options">
+                <button type="button" class="download-btn" id="downloadPDF" disabled>
+                    <span>📄</span>
+                    PDF
+                </button>
+                <button type="button" class="download-btn excel" id="downloadExcel" disabled>
+                    <span>📊</span>
+                    Excel
+                </button>
+                <button type="button" class="download-btn word" id="downloadWord" disabled>
+                    <span>📝</span>
+                    Word
+                </button>
+                <button type="button" class="download-btn image" id="downloadImage" disabled>
+                    <span>🖼️</span>
+                    Image
+                </button>
+            </div>
+
+            <div class="format-info">
+                <div class="format-card">
+                    <h4>📄 Format PDF</h4>
+                    <p>Idéal pour l'impression et l'affichage. Compatible avec tous les appareils.</p>
+                </div>
+                <div class="format-card">
+                    <h4>📊 Format Excel</h4>
+                    <p>Parfait pour les modifications et l'organisation personnelle des données.</p>
+                </div>
+                <div class="format-card">
+                    <h4>📝 Format Word</h4>
+                    <p>Modifiable et personnalisable selon vos besoins spécifiques.</p>
+                </div>
+                <div class="format-card">
+                    <h4>🖼️ Format Image</h4>
+                    <p>Facile à partager sur les réseaux sociaux et applications mobiles.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3 class="info-title">ℹ️ Informations importantes</h3>
+            <p class="info-text">
+                Les emplois du temps sont mis à jour régulièrement. Vérifiez les dernières modifications 
+                avant chaque semaine de cours. En cas de changement d'emploi du temps, vous recevrez une 
+                notification sur votre email universitaire.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Éléments DOM
+        const form = document.getElementById('scheduleForm');
+        const filiereSelect = document.getElementById('filiere');
+        const anneeSelect = document.getElementById('annee');
+        const semestreSelect = document.getElementById('semestre');
+        const downloadButtons = document.querySelectorAll('.download-btn');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const loading = document.getElementById('loading');
+
+        // Écouteurs d'événements pour activer/désactiver les boutons
+        [filiereSelect, anneeSelect, semestreSelect].forEach(select => {
+            select.addEventListener('change', checkFormValidity);
+        });
+
+        // Vérifier la validité du formulaire
+        function checkFormValidity() {
+            const filiere = filiereSelect.value;
+            const annee = anneeSelect.value;
+            const semestre = semestreSelect.value;
+            
+            const isValid = filiere && annee && semestre;
+            
+            downloadButtons.forEach(btn => {
+                btn.disabled = !isValid;
+            });
+            
+            hideMessages();
+        }
+
+        // Fonction pour masquer les messages
+        function hideMessages() {
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+        }
+
+        // Fonction pour afficher un message d'erreur
+        function showError(message) {
+            hideMessages();
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            errorMessage.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Fonction pour afficher un message de succès
+        function showSuccess(message) {
+            hideMessages();
+            successMessage.textContent = message;
+            successMessage.style.display = 'block';
+            successMessage.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Fonction pour afficher le loading
+        function showLoading() {
+            loading.style.display = 'block';
+            downloadButtons.forEach(btn => btn.disabled = true);
+        }
+
+        // Fonction pour masquer le loading
+        function hideLoading() {
+            loading.style.display = 'none';
+            checkFormValidity();
+        }
+
+        // Fonction pour générer le nom du fichier
+        function generateFileName(format) {
+            const filiere = filiereSelect.value;
+            const annee = anneeSelect.value;
+            const semestre = semestreSelect.value;
+            
+            const filiereNames = {
+                'informatique': 'Informatique',
+                'mathematiques': 'Mathematiques',
+                'physique': 'Physique',
+                'chimie': 'Chimie',
+                'biologie': 'Biologie',
+                'economie': 'Sciences_Economiques',
+                'gestion': 'Gestion',
+                'litterature': 'Litterature',
+                'droit': 'Droit',
+                'medecine': 'Medecine',
+                'architecture': 'Architecture',
+                'ingenierie': 'Ingenierie'
+            };
+            
+            const fileName = `Emploi_du_Temps_${filiereNames[filiere]}_Annee${annee}_Semestre${semestre}_2024-2025`;
+            return fileName;
+        }
+
+        // Fonction pour simuler le téléchargement
+        function downloadFile(format) {
+            if (!filiereSelect.value || !anneeSelect.value || !semestreSelect.value) {
+                showError('Veuillez remplir tous les champs obligatoires avant de télécharger.');
+                return;
+            }
+
+            showLoading();
+            
+            // Simulation du téléchargement avec délai
+            setTimeout(() => {
+                const fileName = generateFileName(format);
+                const extensions = {
+                    'PDF': 'pdf',
+                    'Excel': 'xlsx',
+                    'Word': 'docx',
+                    'Image': 'png'
+                };
+                
+                // Simulation de la création du fichier
+                const blob = new Blob([`Emploi du temps - ${format} format`], { type: 'text/plain' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${fileName}.${extensions[format]}`;
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+                
+                hideLoading();
+                showSuccess(`Emploi du temps téléchargé avec succès au format ${format} !`);
+            }, 2000);
+        }
+
+        // Écouteurs d'événements pour les boutons de téléchargement
+        document.getElementById('downloadPDF').addEventListener('click', () => downloadFile('PDF'));
+        document.getElementById('downloadExcel').addEventListener('click', () => downloadFile('Excel'));
+        document.getElementById('downloadWord').addEventListener('click', () => downloadFile('Word'));
+        document.getElementById('downloadImage').addEventListener('click', () => downloadFile('Image'));
+
+        // Initialisation
+        checkFormValidity();
+
+        // Animation d'entrée pour les cartes
+        window.addEventListener('load', () => {
+            const cards = document.querySelectorAll('.format-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'all 0.5s ease';
+                    
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>

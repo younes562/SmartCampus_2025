@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emploi du Temps - SmartCampus</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <i class="fas fa-graduation-cap me-2"></i>
+                SmartCampus
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="../index.html">Accueil</a>
+                <a class="nav-link active" href="schedule.html">Emploi du Temps</a>
+                <a class="nav-link" href="budget.html">Budget</a>
+                <a class="nav-link" href="groups.html">Groupes</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="bg-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h1 class="h3 mb-0">
+                        <i class="fas fa-calendar-alt text-primary me-2"></i>
+                        Emploi du Temps
+                    </h1>
+                    <p class="text-muted mb-0">Gérez votre planning universitaire</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <!-- Controls -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-outline-primary active" id="weekView">
+                        <i class="fas fa-calendar-week me-1"></i>Semaine
+                    </button>
+                    <button type="button" class="btn btn-outline-primary" id="monthView">
+                        <i class="fas fa-calendar me-1"></i>Mois
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addEventModal">
+                    <i class="fas fa-plus me-2"></i>Ajouter un cours
+                </button>
+            </div>
+        </div>
+
+        <!-- Calendar Grid -->
+        <div class="card shadow">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar-day me-2"></i>
+                    Semaine du 13 au 19 Janvier 2025
+                </h5>
+                <div class="btn-group btn-group-sm">
+                    <button class="btn btn-outline-secondary" id="prevWeek">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="btn btn-outline-secondary" id="nextWeek">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-bordered mb-0" id="scheduleTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 80px;">Heure</th>
+                                <th>Lundi</th>
+                                <th>Mardi</th>
+                                <th>Mercredi</th>
+                                <th>Jeudi</th>
+                                <th>Vendredi</th>
+                                <th>Samedi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleBody">
+                            <!-- Schedule will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="row mt-4">
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-book fa-2x text-primary mb-2"></i>
+                        <h5 class="card-title">18</h5>
+                        <p class="card-text small text-muted">Heures cette semaine</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-tasks fa-2x text-warning mb-2"></i>
+                        <h5 class="card-title">3</h5>
+                        <p class="card-text small text-muted">Devoirs à rendre</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-exclamation-circle fa-2x text-danger mb-2"></i>
+                        <h5 class="card-title">1</h5>
+                        <p class="card-text small text-muted">Examen cette semaine</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-clock fa-2x text-success mb-2"></i>
+                        <h5 class="card-title">2h</h5>
+                        <p class="card-text small text-muted">Temps libre quotidien</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Event Modal -->
+    <div class="modal fade" id="addEventModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Ajouter un cours</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addEventForm">
+                        <div class="mb-3">
+                            <label for="eventTitle" class="form-label">Titre du cours</label>
+                            <input type="text" class="form-control" id="eventTitle" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="eventSubject" class="form-label">Matière</label>
+                            <select class="form-select" id="eventSubject" required>
+                                <option value="">Sélectionner une matière</option>
+                                <option value="mathematiques">Mathématiques</option>
+                                <option value="physique">Physique</option>
+                                <option value="informatique">Informatique</option>
+                                <option value="anglais">Anglais</option>
+                                <option value="histoire">Histoire</option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="eventDate" class="form-label">Date</label>
+                                <input type="date" class="form-control" id="eventDate" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="eventTime" class="form-label">Heure</label>
+                                <input type="time" class="form-control" id="eventTime" required>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <label for="eventDuration" class="form-label">Durée (en heures)</label>
+                            <select class="form-select" id="eventDuration" required>
+                                <option value="1">1 heure</option>
+                                <option value="2">2 heures</option>
+                                <option value="3">3 heures</option>
+                                <option value="4">4 heures</option>
+                            </select>
+                        </div>
+                        <div class="mt-3">
+                            <label for="eventLocation" class="form-label">Lieu</label>
+                            <input type="text" class="form-control" id="eventLocation" placeholder="ex: Amphi A, Salle 201">
+                        </div>
+                        <div class="mt-3">
+                            <label for="eventNotes" class="form-label">Notes</label>
+                            <textarea class="form-control" id="eventNotes" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" form="addEventForm" class="btn btn-primary">Ajouter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../js/script.js"></script>
+    <script>
+        // Schedule Management
+        class ScheduleManager {
+            constructor() {
+                this.events = this.loadSampleEvents();
+                this.currentWeek = this.getCurrentWeek();
+                this.init();
+            }
+
+            init() {
+                this.renderSchedule();
+                this.setupEventListeners();
+            }
+
+            getCurrentWeek() {
+                const now = new Date();
+                const monday = new Date(now.setDate(now.getDate() - now.getDay() + 1));
+                return monday;
+            }
+
+            loadSampleEvents() {
+                return [
+                    {
+                        id: 1,
+                        title: "Mathématiques",
+                        subject: "mathematiques",
+                        date: "2025-01-13",
+                        time: "08:00",
+                        duration: 2,
+                        location: "Amphi A",
+                        type: "cours"
+                    },
+                    {
+                        id: 2,
+                        title: "Physique",
+                        subject: "physique",
+                        date: "2025-01-13",
+                        time: "14:00",
+                        duration: 3,
+                        location: "Labo 1",
+                        type: "tp"
+                    },
+                    {
+                        id: 3,
+                        title: "Informatique",
+                        subject: "informatique",
+                        date: "2025-01-14",
+                        time: "10:00",
+                        duration: 2,
+                        location: "Salle Info",
+                        type: "cours"
+                    },
+                    {
+                        id: 4,
+                        title: "Anglais",
+                        subject: "anglais",
+                        date: "2025-01-15",
+                        time: "09:00",
+                        duration: 1,
+                        location: "Salle 201",
+                        type: "cours"
+                    },
+                    {
+                        id: 5,
+                        title: "Examen Mathématiques",
+                        subject: "mathematiques",
+                        date: "2025-01-17",
+                        time: "08:00",
+                        duration: 2,
+                        location: "Amphi B",
+                        type: "examen"
+                    }
+                ];
+            }
+
+            renderSchedule() {
+                const tbody = document.getElementById('scheduleBody');
+                tbody.innerHTML = '';
+
+                // Create time slots (8h to 18h)
+                for (let hour = 8; hour < 18; hour++) {
+                    const row = document.createElement('tr');
+                    
+                    // Time column
+                    const timeCell = document.createElement('td');
+                    timeCell.className = 'table-light fw-bold text-center';
+                    timeCell.textContent = `${hour.toString().padStart(2, '0')}:00`;
+                    row.appendChild(timeCell);
+
+                    // Day columns (Monday to Saturday)
+                    for (let day = 0; day < 6; day++) {
+                        const dayCell = document.createElement('td');
+                        dayCell.className = 'schedule-cell';
+                        dayCell.style.height = '60px';
+                        dayCell.style.position = 'relative';
+                        
+                        // Check for events at this time slot
+                        const currentDate = new Date(this.currentWeek);
+                        currentDate.setDate(currentDate.getDate() + day);
+                        const dateStr = currentDate.toISOString().split('T')[0];
+                        
+                        const eventsAtThisTime = this.events.filter(event => 
+                            event.date === dateStr && 
+                            parseInt(event.time.split(':')[0]) === hour
+                        );
+
+                        if (eventsAtThisTime.length > 0) {
+                            const event = eventsAtThisTime[0];
+                            const eventDiv = document.createElement('div');
+                            eventDiv.className = `event-block event-${event.type}`;
+                            eventDiv.style.cssText = `
+                                position: absolute;
+                                top: 2px;
+                                left: 2px;
+                                right: 2px;
+                                height: ${event.duration * 60 - 4}px;
+                                background: ${this.getEventColor(event.type)};
+                                color: white;
+                                padding: 5px;
+                                border-radius: 4px;
+                                font-size: 12px;
+                                overflow: hidden;
+                                cursor: pointer;
+                                z-index: 10;
+                            `;
+                            eventDiv.innerHTML = `
+                                <strong>${event.title}</strong><br>
+                                <small>${event.location}</small>
+                            `;
+                            
+                            eventDiv.addEventListener('click', () => this.showEventDetails(event));
+                            dayCell.appendChild(eventDiv);
+                        }
+
+                        row.appendChild(dayCell);
+                    }
+
+                    tbody.appendChild(row);
+                }
+            }
+
+            getEventColor(type) {
+                const colors = {
+                    'cours': '#0d6efd',
+                    'tp': '#198754',
+                    'examen': '#dc3545',
+                    'td': '#ffc107'
+                };
+                return colors[type] || '#6c757d';
+            }
+
+            showEventDetails(event) {
+                const modal = new bootstrap.Modal(document.getElementById('eventDetailsModal') || this.createEventDetailsModal());
+                
+                // Populate modal with event details
+                document.getElementById('eventDetailTitle').textContent = event.title;
+                document.getElementById('eventDetailSubject').textContent = event.subject;
+                document.getElementById('eventDetailDate').textContent = new Date(event.date).toLocaleDateString('fr-FR');
+                document.getElementById('eventDetailTime').textContent = event.time;
+                document.getElementById('eventDetailDuration').textContent = `${event.duration} heure(s)`;
+                document.getElementById('eventDetailLocation').textContent = event.location;
+                document.getElementById('eventDetailType').textContent = event.type.toUpperCase();
+                
+                modal.show();
+            }
+
+            createEventDetailsModal() {
+                const modal = document.createElement('div');
+                modal.className = 'modal fade';
+                modal.id = 'eventDetailsModal';
+                modal.innerHTML = `
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Détails du cours</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col-6"><strong>Titre:</strong></div>
+                                    <div class="col-6" id="eventDetailTitle"></div>
+                                </div>
+                                <div class="row mt-2">
+                                    <div class="col-6"><strong>Matière:</strong></div>
+                                    <div class="col-6" id="eventDetailSubject"></div>
+                                </div>
+                                <div class="row mt-2">
+                                    <div class="col-6"><strong>Date:</strong></div>
+                                    <div class="col-6" id="eventDetailDate"></div>
+                                </div>
+                                <div class="row mt-2">
+                                    <div class="col-6"><strong>Heure:</strong></div>
+                                    <div class="col-6" id="eventDetailTime"></div>
+                                </div>
+                                <div class="row mt-2">
+                                    <div class="col-6"><strong>Durée:</strong></div>
+                                    <div class="col-6" id="eventDetailDuration"></div>
+                                </div>
+                                <div class="row mt-2">
+                                    <div class="col-6"><strong>Lieu:</strong></div>
+                                    <div class="col-6" id="eventDetailLocation"></div>
+                                </div>
+                                <div class="row mt-2">
+                                    <div class="col-6"><strong>Type:</strong></div>
+                                    <div class="col-6" id="eventDetailType"></div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                                <button type="button" class="btn btn-primary">Modifier</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+                return modal;
+            }
+
+            setupEventListeners() {
+                // Add event form submission
+                document.getElementById('addEventForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.addEvent();
+                });
+
+                // Week navigation
+                document.getElementById('prevWeek').addEventListener('click', () => {
+                    this.currentWeek.setDate(this.currentWeek.getDate() - 7);
+                    this.renderSchedule();
+                });
+
+                document.getElementById('nextWeek').addEventListener('click', () => {
+                    this.currentWeek.setDate(this.currentWeek.getDate() + 7);
+                    this.renderSchedule();
+                });
+            }
+
+            addEvent() {
+                const formData = new FormData(document.getElementById('addEventForm'));
+                const newEvent = {
+                    id: Date.now(),
+                    title: document.getElementById('eventTitle').value,
+                    subject: document.getElementById('eventSubject').value,
+                    date: document.getElementById('eventDate').value,
+                    time: document.getElementById('eventTime').value,
+                    duration: parseInt(document.getElementById('eventDuration').value),
+                    location: document.getElementById('eventLocation').value,
+                    notes: document.getElementById('eventNotes').value,
+                    type: 'cours'
+                };
+
+                this.events.push(newEvent);
+                this.renderSchedule();
+                
+                // Close modal and reset form
+                bootstrap.Modal.getInstance(document.getElementById('addEventModal')).hide();
+                document.getElementById('addEventForm').reset();
+                
+                showToast('Cours ajouté avec succès!', 'success');
+            }
+        }
+
+        // Initialize Schedule Manager
+        document.addEventListener('DOMContentLoaded', () => {
+            new ScheduleManager();
+        });
+    </script>
+</body>
+</html>

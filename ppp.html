@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Regroupement des étudiants par module</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .groupe {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Formulaire Étudiant</h2>
+
+  <!-- Formulaire de saisie -->
+  <form id="formEtudiant">
+    <label for="filiere">Filière :</label>
+    <input type="text" id="filiere" required><br><br>
+
+    <label for="annee">Année :</label>
+    <select id="annee" required>
+      <option value="1">1ère année</option>
+      <option value="2">2ème année</option>
+      <option value="3">3ème année</option>
+    </select><br><br>
+
+    <label for="semestre">Semestre :</label>
+    <select id="semestre" required>
+      <option value="S1">S1</option>
+      <option value="S2">S2</option>
+      <option value="S3">S3</option>
+      <option value="S4">S4</option>
+      <option value="S5">S5</option>
+      <option value="S6">S6</option>
+    </select><br><br>
+
+    <label for="module">Module :</label>
+    <input type="text" id="module" required><br><br>
+
+    <label for="nom">Nom de l'étudiant :</label>
+    <input type="text" id="nom" required><br><br>
+
+    <button type="submit">Ajouter</button>
+  </form>
+
+  <div id="groupes"></div>
+
+  <script>
+    // Objet pour stocker les groupes par module
+    const groupes = {};
+
+    document.getElementById('formEtudiant').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Récupérer les valeurs du formulaire
+      const nom = document.getElementById('nom').value;
+      const filiere = document.getElementById('filiere').value;
+      const annee = document.getElementById('annee').value;
+      const semestre = document.getElementById('semestre').value;
+      const module = document.getElementById('module').value;
+
+      // Si le module n'existe pas encore dans les groupes, on le crée
+      if (!groupes[module]) {
+        groupes[module] = [];
+      }
+
+      // Ajouter l'étudiant au groupe de ce module
+      groupes[module].push({ nom, filiere, annee, semestre });
+
+      // Affichage des groupes
+      afficherGroupes();
+      
+      // Réinitialiser le formulaire
+      this.reset();
+    });
+
+    // Fonction pour afficher les groupes
+    function afficherGroupes() {
+      const divGroupes = document.getElementById('groupes');
+      divGroupes.innerHTML = '';
+
+      for (const module in groupes) {
+        const groupe = groupes[module];
+        let html = `<div class="groupe"><h3>Module : ${module}</h3><ul>`;
+
+        groupe.forEach(etudiant => {
+          html += `<li>${etudiant.nom} - ${etudiant.filiere}, Année ${etudiant.annee}, ${etudiant.semestre}</li>`;
+        });
+
+        html += '</ul></div>';
+        divGroupes.innerHTML += html;
+      }
+    }
+  </script>
+
+</body>
+</html>

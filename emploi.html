@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Télécharger Emploi du Temps</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2em;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            background: white;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .download-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .download-btn:active {
+            transform: translateY(0);
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success {
+            color: #27ae60;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">📚</div>
+        <h1>Télécharger Emploi du Temps</h1>
+        
+        <form id="scheduleForm">
+            <div class="form-group">
+                <label for="filiere">Filière :</label>
+                <select id="filiere" name="filiere" required>
+                    <option value="">-- Sélectionnez votre filière --</option>
+                    <option value="informatique">Informatique</option>
+                    <option value="mathematiques">Mathématiques</option>
+                    <option value="physique">Physique</option>
+                    <option value="chimie">Chimie</option>
+                    <option value="biologie">Biologie</option>
+                    <option value="economie">Économie</option>
+                    <option value="gestion">Gestion</option>
+                    <option value="droit">Droit</option>
+                    <option value="litterature">Littérature</option>
+                    <option value="histoire">Histoire</option>
+                </select>
+                <div class="error" id="filiereError">Veuillez sélectionner une filière</div>
+            </div>
+
+            <div class="form-group">
+                <label for="annee">Année d'études :</label>
+                <select id="annee" name="annee" required>
+                    <option value="">-- Sélectionnez votre année --</option>
+                    <option value="1">1ère année</option>
+                    <option value="2">2ème année</option>
+                    <option value="3">3ème année</option>
+                    <option value="4">4ème année</option>
+                    <option value="5">5ème année</option>
+                    <option value="master1">Master 1</option>
+                    <option value="master2">Master 2</option>
+                </select>
+                <div class="error" id="anneeError">Veuillez sélectionner une année</div>
+            </div>
+
+            <div class="form-group">
+                <label for="semestre">Semestre :</label>
+                <select id="semestre" name="semestre" required>
+                    <option value="">-- Sélectionnez le semestre --</option>
+                    <option value="1">Semestre 1</option>
+                    <option value="2">Semestre 2</option>
+                </select>
+                <div class="error" id="semestreError">Veuillez sélectionner un semestre</div>
+            </div>
+
+            <button type="submit" class="download-btn">
+                Télécharger l'emploi du temps
+            </button>
+        </form>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Préparation du téléchargement...</p>
+        </div>
+
+        <div class="success" id="success">
+            ✅ Emploi du temps téléchargé avec succès !
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('scheduleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Récupération des valeurs
+            const filiere = document.getElementById('filiere').value;
+            const annee = document.getElementById('annee').value;
+            const semestre = document.getElementById('semestre').value;
+            
+            // Réinitialisation des erreurs
+            document.querySelectorAll('.error').forEach(error => {
+                error.style.display = 'none';
+            });
+            
+            // Validation
+            let isValid = true;
+            
+            if (!filiere) {
+                document.getElementById('filiereError').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!annee) {
+                document.getElementById('anneeError').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!semestre) {
+                document.getElementById('semestreError').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Affichage du loading
+                document.getElementById('loading').style.display = 'block';
+                document.querySelector('.download-btn').style.display = 'none';
+                
+                // Simulation du téléchargement
+                setTimeout(() => {
+                    downloadSchedule(filiere, annee, semestre);
+                }, 2000);
+            }
+        });
+        
+        function downloadSchedule(filiere, annee, semestre) {
+            // Génération du nom du fichier
+            const fileName = `Emploi_du_temps_${filiere}_${annee}_S${semestre}.pdf`;
+            
+            // Création du contenu du fichier (simulation)
+            const content = `EMPLOI DU TEMPS
+            
+Filière: ${filiere.charAt(0).toUpperCase() + filiere.slice(1)}
+Année: ${annee}
+Semestre: ${semestre}
+
+Généré le: ${new Date().toLocaleDateString('fr-FR')}
+
+[Ceci est un fichier d'exemple - l'emploi du temps réel serait ici]
+`;
+            
+            // Création et téléchargement du fichier
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            // Affichage du succès
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            
+            // Réinitialisation après 3 secondes
+            setTimeout(() => {
+                document.getElementById('success').style.display = 'none';
+                document.querySelector('.download-btn').style.display = 'block';
+                document.getElementById('scheduleForm').reset();
+            }, 3000);
+        }
+        
+        // Animation au chargement
+        window.addEventListener('load', function() {
+            document.querySelector('.container').style.animation = 'fadeInUp 0.8s ease-out';
+        });
+    </script>
+</body>
+</html>

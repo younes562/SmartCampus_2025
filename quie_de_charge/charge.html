@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suivi des Dépenses Personnelles</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Section de connexion/inscription -->
+        <div id="auth-section" class="auth-section">
+            <div class="auth-container">
+                <h1>Suivi des Dépenses Personnelles</h1>
+                
+                <!-- Formulaire de connexion -->
+                <div id="login-form" class="auth-form">
+                    <h2>Se connecter</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">Email:</label>
+                            <input type="email" id="loginEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Mot de passe:</label>
+                            <input type="password" id="loginPassword" name="password" required>
+                        </div>
+                        <button type="submit">Se connecter</button>
+                    </form>
+                    <p>Pas encore de compte ? <a href="#" id="showRegister">S'inscrire</a></p>
+                </div>
+
+                <!-- Formulaire d'inscription -->
+                <div id="register-form" class="auth-form hidden">
+                    <h2>S'inscrire</h2>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="registerName">Nom:</label>
+                            <input type="text" id="registerName" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email:</label>
+                            <input type="email" id="registerEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Mot de passe:</label>
+                            <input type="password" id="registerPassword" name="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirmer le mot de passe:</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" required>
+                        </div>
+                        <button type="submit">S'inscrire</button>
+                    </form>
+                    <p>Déjà un compte ? <a href="#" id="showLogin">Se connecter</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section principale de l'application -->
+        <div id="main-section" class="main-section hidden">
+            <header>
+                <h1>Mes Dépenses</h1>
+                <div class="user-info">
+                    <span id="userName">Utilisateur</span>
+                    <button id="logoutBtn">Se déconnecter</button>
+                </div>
+            </header>
+
+            <!-- Formulaire de saisie des dépenses -->
+            <section class="expense-form-section">
+                <h2>Ajouter une dépense</h2>
+                <form id="expenseForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expenseDate">Date:</label>
+                            <input type="date" id="expenseDate" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="expenseAmount">Montant (€):</label>
+                            <input type="number" id="expenseAmount" name="amount" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expenseCategory">Catégorie:</label>
+                            <select id="expenseCategory" name="category" required>
+                                <option value="">Sélectionner une catégorie</option>
+                                <option value="alimentation">Alimentation</option>
+                                <option value="transport">Transport</option>
+                                <option value="logement">Logement</option>
+                                <option value="divertissement">Divertissement</option>
+                                <option value="sante">Santé</option>
+                                <option value="education">Éducation</option>
+                                <option value="autres">Autres</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="expenseDescription">Description:</label>
+                            <input type="text" id="expenseDescription" name="description" placeholder="Description optionnelle">
+                        </div>
+                    </div>
+                    <button type="submit">Ajouter la dépense</button>
+                </form>
+            </section>
+
+            <!-- Statistiques -->
+            <section class="stats-section">
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3>Total du mois</h3>
+                        <p id="monthlyTotal">0 €</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Moyenne mensuelle</h3>
+                        <p id="monthlyAverage">0 €</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Nombre de dépenses</h3>
+                        <p id="expenseCount">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Filtres -->
+            <section class="filters-section">
+                <h2>Filtrer les dépenses</h2>
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label for="filterMonth">Mois:</label>
+                        <select id="filterMonth">
+                            <option value="">Tous les mois</option>
+                            <option value="01">Janvier</option>
+                            <option value="02">Février</option>
+                            <option value="03">Mars</option>
+                            <option value="04">Avril</option>
+                            <option value="05">Mai</option>
+                            <option value="06">Juin</option>
+                            <option value="07">Juillet</option>
+                            <option value="08">Août</option>
+                            <option value="09">Septembre</option>
+                            <option value="10">Octobre</option>
+                            <option value="11">Novembre</option>
+                            <option value="12">Décembre</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filterCategory">Catégorie:</label>
+                        <select id="filterCategory">
+                            <option value="">Toutes les catégories</option>
+                            <option value="alimentation">Alimentation</option>
+                            <option value="transport">Transport</option>
+                            <option value="logement">Logement</option>
+                            <option value="divertissement">Divertissement</option>
+                            <option value="sante">Santé</option>
+                            <option value="education">Éducation</option>
+                            <option value="autres">Autres</option>
+                        </select>
+                    </div>
+                    <button id="clearFilters">Effacer les filtres</button>
+                </div>
+            </section>
+
+            <!-- Tableau des dépenses -->
+            <section class="expenses-table-section">
+                <h2>Historique des dépenses</h2>
+                <div class="table-container">
+                    <table id="expensesTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Montant</th>
+                                <th>Catégorie</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expensesTableBody">
+                            <!-- Les dépenses seront ajoutées ici dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

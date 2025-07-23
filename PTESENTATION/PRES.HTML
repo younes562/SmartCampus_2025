@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCampus - Présentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .emoji {
+            font-size: 4em;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 40px 30px;
+            line-height: 1.6;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: 15px;
+            background: #f8f9fa;
+            border-left: 5px solid #4facfe;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-number {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .section p, .section ul {
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .section ul {
+            padding-left: 20px;
+        }
+
+        .section li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .section li::before {
+            content: '▶';
+            color: #4facfe;
+            position: absolute;
+            left: -15px;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .tech-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .phases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .phase-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 4px solid #4facfe;
+        }
+
+        .phase-number {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #4facfe;
+            margin-bottom: 10px;
+        }
+
+        .download-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .download-btn {
+            background: white;
+            color: #667eea;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .download-section {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="emoji">🎓</div>
+            <h1>SmartCampus</h1>
+            <p>Plateforme intelligente pour étudiants</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2><span class="section-number">1</span>Nom du projet</h2>
+                <p><strong>SmartCampus</strong></p>
+            </div>
+
+            <div class="section">
+                <h2><span class="section-number">2</span>Objectif du projet</h2>
+                <p>Développer une plateforme intelligente et interactive destinée aux étudiants, leur permettant de gérer efficacement :</p>
+                <ul>
+                    <li>leur vie universitaire (emplois du temps, examens, devoirs)</li>
+                    <li>leur budget personnel (dépenses, alertes, solde)</li>
+                    <li>la collaboration entre étudiants (forums, événements)</li>
+                    <li>un système intelligent de mise en relation (groupes d'étude automatisés)</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2><span class="section-number">3</span>Public cible</h2>
+                <ul>
+                    <li>Étudiants universitaires</li>
+                    <li>Équipes pédagogiques</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2><span class="section-number">4</span>Fonctions principales</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <h3 style="color: #4facfe; margin-bottom: 10px;">Fonctions de base (MVP)</h3>
+                        <ul>
+                            <li>Gestion du profil étudiant</li>
+                            <li>Intégration avec Google Calendar pour les cours</li>
+                            <li>Suivi et gestion des dépenses mensuelles</li>
+                            <li>Tableau de bord centralisé</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="color: #4facfe; margin-bottom: 10px;">Fonctions avancées</h3>
+                        <ul>
+                            <li>Notifications automatiques (examens, paiements)</li>
+                            <li>Système de matching intelligent via IA</li>
+                            <li>Espace collaboratif : forums, votes, calendrier</li>
+                            <li>Recommandations intelligentes pour la gestion du temps et des finances</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><span class="section-number">5</span>Technologies proposées</h2>
+                <div class="tech-stack">
+                    <div class="tech-item">
+                        <strong>Frontend</strong><br>
+                        HTML5, CSS3, JavaScript, Bootstrap
+                    </div>
+                    <div class="tech-item">
+                        <strong>Backend</strong><br>
+                        Django ou Flask
+                    </div>
+                    <div class="tech-item">
+                        <strong>Base de données</strong><br>
+                        PostgreSQL (prod) / SQLite (dev)
+                    </div>
+                    <div class="tech-item">
+                        <strong>Sécurité</strong><br>
+                        Authentification JWT, gestion des rôles
+                    </div>
+                    <div class="tech-item">
+                        <strong>Déploiement</strong><br>
+                        Docker
+                    </div>
+                    <div class="tech-item">
+                        <strong>CI/CD</strong><br>
+                        GitLab CI
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><span class="section-number">6</span>Outils de gestion</h2>
+                <ul>
+                    <li>Gestion de projet : Jira / Trello</li>
+                    <li>Contrôle de version : Git + GitHub</li>
+                    <li>Documentation : Markdown / Notion</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2><span class="section-number">7</span>Phases de réalisation</h2>
+                <div class="phases">
+                    <div class="phase-item">
+                        <div class="phase-number">1</div>
+                        <strong>Analyse et planification</strong><br>
+                        2 à 4 semaines
+                    </div>
+                    <div class="phase-item">
+                        <div class="phase-number">2</div>
+                        <strong>Développement MVP</strong><br>
+                        6 à 8 semaines
+                    </div>
+                    <div class="phase-item">
+                        <div class="phase-number">3</div>
+                        <strong>Fonctions clés</strong><br>
+                        8 à 12 semaines
+                    </div>
+                    <div class="phase-item">
+                        <div class="phase-number">4</div>
+                        <strong>Fonctions avancées</strong><br>
+                        6 à 8 semaines
+                    </div>
+                    <div class="phase-item">
+                        <div class="phase-number">5</div>
+                        <strong>Tests & Intégration</strong><br>
+                        4 à 6 semaines
+                    </div>
+                    <div class="phase-item">
+                        <div class="phase-number">6</div>
+                        <strong>Déploiement & maintenance</strong><br>
+                        Continu
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><span class="section-number">8</span>Tests et qualité</h2>
+                <ul>
+                    <li>Tests unitaires</li>
+                    <li>Tests UX</li>
+                    <li>Tests de performance</li>
+                    <li>Tests de sécurité</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2><span class="section-number">9</span>Résultats attendus</h2>
+                <ul>
+                    <li>Une plateforme intuitive et responsive</li>
+                    <li>Réduction du stress organisationnel des étudiants</li>
+                    <li>Amélioration de la gestion du temps et des finances</li>
+                    <li>Meilleure collaboration entre les étudiants</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2><span class="section-number">10</span>Conclusion</h2>
+                <div class="highlight">
+                    <p><strong>SmartCampus</strong> est un projet ambitieux à fort impact pédagogique, combinant technologie, intelligence artificielle et ergonomie pour répondre aux vrais besoins des étudiants d'aujourd'hui.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="download-section">
+            <h2>Télécharger la présentation</h2>
+            <p>Obtenez une version PDF de cette présentation</p>
+            <button class="download-btn" onclick="downloadPDF()">
+                <span>📄</span> Télécharger PDF
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function downloadPDF() {
+            // Créer un élément temporaire pour le téléchargement
+            const element = document.createElement('a');
+            
+            // Créer le contenu HTML pour le PDF (sans la section de téléchargement)
+            const printContent = document.querySelector('.container').cloneNode(true);
+            printContent.querySelector('.download-section').remove();
+            
+            // Créer un document HTML complet
+            const htmlContent = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <title>SmartCampus - Présentation</title>
+                    <style>
+                        ${document.querySelector('style').innerHTML}
+                        body { background: white; padding: 0; }
+                        .container { box-shadow: none; border-radius: 0; }
+                        .download-section { display: none; }
+                    </style>
+                </head>
+                <body>
+                    ${printContent.outerHTML}
+                </body>
+                </html>
+            `;
+            
+            // Créer un blob avec le contenu HTML
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            
+            // Configurer le téléchargement
+            element.href = url;
+            element.download = 'SmartCampus_Presentation.html';
+            element.style.display = 'none';
+            
+            // Ajouter au DOM, cliquer et nettoyer
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+            URL.revokeObjectURL(url);
+            
+            // Afficher un message de confirmation
+            alert('Fichier HTML téléchargé ! Vous pouvez l\'ouvrir dans votre navigateur et utiliser "Imprimer > Enregistrer au format PDF" pour créer un PDF.');
+        }
+    </script>
+</body>
+</html>

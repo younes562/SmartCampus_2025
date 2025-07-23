@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regroupement d'Étudiants par Module</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .form-container {
+            padding: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+        
+        .groups-container {
+            margin-top: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .group-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #3498db;
+        }
+        
+        .group-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .group-title::before {
+            content: "📚";
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        
+        .student-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .student-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+        
+        .student-item:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .student-name {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .student-info {
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+        
+        .no-students {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            padding: 30px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #3498db;
+            display: block;
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .student-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Regroupement d'Étudiants</h1>
+            <p>Inscrivez-vous pour rejoindre un groupe d'étude par module</p>
+        </div>
+        
+        <div class="form-container">
+            <form id="studentForm">
+                <div class="form-group">
+                    <label for="nom">Nom complet :</label>
+                    <input type="text" id="nom" name="nom" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="filiere">Filière :</label>
+                    <select id="filiere" name="filiere" required>
+                        <option value="">Sélectionnez votre filière</option>
+                        <option value="Informatique">Informatique</option>
+                        <option value="Gestion">Gestion</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Comptabilité">Comptabilité</option>
+                        <option value="Économie">Économie</option>
+                        <option value="Droit">Droit</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="annee">Année d'études :</label>
+                    <select id="annee" name="annee" required>
+                        <option value="">Sélectionnez votre année</option>
+                        <option value="1ère année">1ère année</option>
+                        <option value="2ème année">2ème année</option>
+                        <option value="3ème année">3ème année</option>
+                        <option value="4ème année">4ème année</option>
+                        <option value="5ème année">5ème année</option>
+                        <option value="Master 1">Master 1</option>
+                        <option value="Master 2">Master 2</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="semestre">Semestre :</label>
+                    <select id="semestre" name="semestre" required>
+                        <option value="">Sélectionnez le semestre</option>
+                        <option value="Semestre 1">Semestre 1</option>
+                        <option value="Semestre 2">Semestre 2</option>
+                        <option value="Semestre 3">Semestre 3</option>
+                        <option value="Semestre 4">Semestre 4</option>
+                        <option value="Semestre 5">Semestre 5</option>
+                        <option value="Semestre 6">Semestre 6</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="modules">Modules à étudier :</label>
+                    <select id="modules" name="modules" multiple required>
+                        <option value="Mathématiques">Mathématiques</option>
+                        <option value="Programmation">Programmation</option>
+                        <option value="Base de données">Base de données</option>
+                        <option value="Réseaux">Réseaux</option>
+                        <option value="Algorithmique">Algorithmique</option>
+                        <option value="Comptabilité générale">Comptabilité générale</option>
+                        <option value="Marketing digital">Marketing digital</option>
+                        <option value="Finance d'entreprise">Finance d'entreprise</option>
+                        <option value="Économie">Économie</option>
+                        <option value="Droit des affaires">Droit des affaires</option>
+                        <option value="Gestion de projet">Gestion de projet</option>
+                        <option value="Statistiques">Statistiques</option>
+                        <option value="Communication">Communication</option>
+                        <option value="Anglais">Anglais</option>
+                        <option value="Français">Français</option>
+                    </select>
+                    <small style="color: #7f8c8d; font-size: 0.9em;">Maintenez Ctrl (ou Cmd sur Mac) pour sélectionner plusieurs modules</small>
+                </div>
+                
+                <button type="submit" class="btn">S'inscrire au groupe</button>
+            </form>
+        </div>
+        
+        <div id="groupsSection" class="groups-container" style="display: none;">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #2c3e50;">👥 Groupes d'Étude par Module</h2>
+            
+            <div class="stats" id="stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalStudents">0</span>
+                    <span class="stat-label">Étudiants inscrits</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="totalGroups">0</span>
+                    <span class="stat-label">Groupes actifs</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="totalModules">0</span>
+                    <span class="stat-label">Modules disponibles</span>
+                </div>
+            </div>
+            
+            <div id="groupsList"></div>
+        </div>
+    </div>
+
+    <script>
+        let students = [];
+        
+        document.getElementById('studentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const selectedModules = Array.from(document.getElementById('modules').selectedOptions).map(option => option.value);
+            
+            const student = {
+                nom: formData.get('nom'),
+                filiere: formData.get('filiere'),
+                annee: formData.get('annee'),
+                semestre: formData.get('semestre'),
+                modules: selectedModules
+            };
+            
+            // Ajouter l'étudiant à la liste
+            students.push(student);
+            
+            // Afficher les groupes
+            displayGroups();
+            
+            // Réinitialiser le formulaire
+            this.reset();
+            
+            // Afficher un message de confirmation
+            alert(`${student.nom} a été ajouté(e) avec succès ! Vous pouvez maintenant voir les groupes d'étude.`);
+        });
+        
+        function displayGroups() {
+            const groupsSection = document.getElementById('groupsSection');
+            const groupsList = document.getElementById('groupsList');
+            
+            groupsSection.style.display = 'block';
+            
+            // Créer un objet pour regrouper les étudiants par module
+            const groupsByModule = {};
+            
+            students.forEach(student => {
+                student.modules.forEach(module => {
+                    if (!groupsByModule[module]) {
+                        groupsByModule[module] = [];
+                    }
+                    groupsByModule[module].push(student);
+                });
+            });
+            
+            // Afficher les groupes
+            let html = '';
+            
+            if (Object.keys(groupsByModule).length === 0) {
+                html = '<div class="no-students">Aucun étudiant inscrit pour le moment.</div>';
+            } else {
+                Object.keys(groupsByModule).sort().forEach(module => {
+                    const studentsInModule = groupsByModule[module];
+                    html += `
+                        <div class="group-card">
+                            <div class="group-title">
+                                ${module} (${studentsInModule.length} étudiant${studentsInModule.length > 1 ? 's' : ''})
+                            </div>
+                            <div class="student-list">
+                    `;
+                    
+                    studentsInModule.forEach(student => {
+                        html += `
+                            <div class="student-item">
+                                <div class="student-name">${student.nom}</div>
+                                <div class="student-info">
+                                    ${student.filiere} - ${student.annee}<br>
+                                    ${student.semestre}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    html += `
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            
+            groupsList.innerHTML = html;
+            
+            // Mettre à jour les statistiques
+            updateStats(groupsByModule);
+        }
+        
+        function updateStats(groupsByModule) {
+            const totalStudents = students.length;
+            const totalGroups = Object.keys(groupsByModule).length;
+            const totalModules = Object.keys(groupsByModule).length;
+            
+            document.getElementById('totalStudents').textContent = totalStudents;
+            document.getElementById('totalGroups').textContent = totalGroups;
+            document.getElementById('totalModules').textContent = totalModules;
+        }
+        
+        // Animation d'entrée pour les éléments
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(30px)';
+            
+            setTimeout(() => {
+                container.style.transition = 'all 0.8s ease';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCampus - Gestion Intelligente de la Vie Étudiante</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body >
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-graduation-cap me-2"></i>
+                SmartCampus
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Fonctionnalités</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#dashboard">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-light ms-2" href="#login">Connexion</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center min-vh-100 pt-5">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold text-primary mb-4">
+                        SmartCampus
+                        <span class="text-secondary">🎓</span>
+                    </h1>
+                    <p class="lead mb-4">
+                        La plateforme intelligente tout-en-un pour centraliser votre vie universitaire et sociale
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="#features" class="btn btn-primary btn-lg">
+                            <i class="fas fa-rocket me-2"></i>Découvrir
+                        </a>
+                        <a href="#dashboard" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image">
+                        <div class="feature-cards">
+                            <div class="card floating-card">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-calendar-alt fa-2x text-primary mb-2"></i>
+                                  <h6><a href="tttttt.html">Emploi du temps</a></h6>
+
+                                </div>
+                            </div>
+                            <div class="card floating-card">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-wallet fa-2x text-success mb-2"></i>
+                                    <h6>Budget</h6>
+                                </div>
+                            </div>
+                            <div class="card floating-card">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-users fa-2x text-info mb-2"></i>
+                                    <h6><a href="ppp.html"> Matching IA</a></h6>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold">Fonctionnalités Clés</h2>
+                    <p class="lead">Tout ce dont vous avez besoin pour réussir vos études</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <!-- Feature 1 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 shadow-sm hover-card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-calendar-check fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">Gestion Universitaire</h5>
+                            <p class="card-text">
+                                <p>
+                                    <a href="emploi.html">📅 Emplois du temps automatiques</a><br>
+                                </p>
+
+                                🔔 Alertes devoirs/examens<br>
+                                🔄 Synchronisation multi-appareils
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Feature 2 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 shadow-sm hover-card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-chart-line fa-3x text-success"></i>
+                            </div>
+                            <h5 class="card-title">Gestion Budgétaire</h5>
+                            <p class="card-text">
+                               <p>
+                                  <a href="quie_de_charge/charge.html" >💸 Suivi des dépenses</a><br>
+                               </p>
+                                ⏰ Rappels de paiements<br>
+                                🧮 Calcul "reste à vivre"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Feature 3 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 shadow-sm hover-card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-robot fa-3x text-info"></i>
+                            </div>
+                            
+                            <h5 class="card-title">Matching IA</h5>
+                            <p class="card-text">
+                               <p>
+                                <a href="test2group.html"> 🚀 Groupes dynamiques<br></a>
+                               </p>
+                                🤖 Critères IA intelligents<br>
+                                💬 Messagerie intégrée
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Feature 4 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 shadow-sm hover-card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-users fa-3x text-warning"></i>
+                            </div>
+                            <h5 class="card-title">Espace Collaboratif</h5>
+                            <p class="card-text">
+                                💬 Forum Q&A<br>
+                                🎉 Événements étudiants<br>
+                                ✅ Système de vote
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold">Dashboard Étudiant</h2>
+                    <p class="lead">Votre tableau de bord personnalisé</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card shadow">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="fas fa-tachometer-alt me-2"></i>Vue d'ensemble</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3">
+                                            <i class="fas fa-calendar-day fa-2x text-primary"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0">Prochains cours</h6>
+                                            <small class="text-muted">Mathématiques - 14h00</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3">
+                                            <i class="fas fa-tasks fa-2x text-warning"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0">Devoirs à rendre</h6>
+                                            <small class="text-muted">3 devoirs cette semaine</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3">
+                                            <i class="fas fa-euro-sign fa-2x text-success"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0">Budget mensuel</h6>
+                                            <small class="text-muted">450€ / 600€</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3">
+                                            <i class="fas fa-user-friends fa-2x text-info"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0">Groupes d'étude</h6>
+                                            <small class="text-muted">2 groupes actifs</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card shadow">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0"><i class="fas fa-bell me-2"></i>Notifications</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="notification-item">
+                                <div class="d-flex">
+                                    <i class="fas fa-exclamation-circle text-warning me-2"></i>
+                                    <div class="flex-grow-1">
+                                        <small>Devoir de physique à rendre demain</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="d-flex">
+                                    <i class="fas fa-calendar text-primary me-2"></i>
+                                    <div class="flex-grow-1">
+                                        <small>Nouveau cours ajouté à l'emploi du temps</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="d-flex">
+                                    <i class="fas fa-users text-info me-2"></i>
+                                    <div class="flex-grow-1">
+                                        <small>Invitation à rejoindre un groupe d'étude</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-dark text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <h2 class="display-5 fw-bold mb-4">Contact</h2>
+                    <p class="lead mb-4">
+                        Projet développé pour le Hackathon Hack4Impact 2025
+                    </p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="#" class="btn btn-outline-light">
+                            <i class="fab fa-github me-2"></i>GitHub
+                        </a>
+                        <a href="#" class="btn btn-outline-light">
+                            <i class="fas fa-envelope me-2"></i>Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">&copy; 2025 SmartCampus - Hackathon Hack4Impact 🚀</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>

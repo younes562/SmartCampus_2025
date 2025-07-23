@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Budgétaire - SmartCampus</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <i class="fas fa-graduation-cap me-2"></i>
+                SmartCampus
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="../index.html">Accueil</a>
+                <a class="nav-link" href="schedule.html">Emploi du Temps</a>
+                <a class="nav-link active" href="budget.html">Budget</a>
+                <a class="nav-link" href="groups.html">Groupes</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="bg-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h1 class="h3 mb-0">
+                        <i class="fas fa-wallet text-success me-2"></i>
+                        Gestion Budgétaire
+                    </h1>
+                    <p class="text-muted mb-0">Suivez et optimisez vos finances étudiantes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <!-- Budget Overview -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card bg-primary text-white">
+                    <div class="card-body text-center">
+                        <i class="fas fa-euro-sign fa-2x mb-2"></i>
+                        <h4 id="totalBudget">600€</h4>
+                        <p class="mb-0">Budget mensuel</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-success text-white">
+                    <div class="card-body text-center">
+                        <i class="fas fa-chart-line fa-2x mb-2"></i>
+                        <h4 id="totalSpent">450€</h4>
+                        <p class="mb-0">Dépenses</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-warning text-white">
+                    <div class="card-body text-center">
+                        <i class="fas fa-piggy-bank fa-2x mb-2"></i>
+                        <h4 id="remaining">150€</h4>
+                        <p class="mb-0">Reste à vivre</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-info text-white">
+                    <div class="card-body text-center">
+                        <i class="fas fa-calendar-day fa-2x mb-2"></i>
+                        <h4 id="dailyBudget">5€</h4>
+                        <p class="mb-0">Budget quotidien</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Budget Progress -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-bar me-2"></i>
+                            Progression du Budget
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Budget utilisé</span>
+                                <span id="budgetPercentage">75%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 75%" id="budgetProgressBar"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <canvas id="budgetChart"></canvas>
+                            </div>
+                            <div class="col-md-6">
+                                <canvas id="categoryChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Expense & Categories -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-plus me-2"></i>
+                            Ajouter une dépense
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="expenseForm">
+                            <div class="mb-3">
+                                <label for="expenseAmount" class="form-label">Montant (€)</label>
+                                <input type="number" class="form-control" id="expenseAmount" step="0.01" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="expenseCategory" class="form-label">Catégorie</label>
+                                <select class="form-select" id="expenseCategory" required>
+                                    <option value="">Sélectionner une catégorie</option>
+                                    <option value="logement">🏠 Logement</option>
+                                    <option value="transport">🚗 Transport</option>
+                                    <option value="alimentation">🍽️ Alimentation</option>
+                                    <option value="loisirs">🎮 Loisirs</option>
+                                    <option value="fournitures">📚 Fournitures</option>
+                                    <option value="sante">🏥 Santé</option>
+                                    <option value="vetements">👕 Vêtements</option>
+                                    <option value="autres">💼 Autres</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="expenseDescription" class="form-label">Description</label>
+                                <input type="text" class="form-control" id="expenseDescription" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="expenseDate" class="form-label">Date</label>
+                                <input type="date" class="form-control" id="expenseDate" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-plus me-2"></i>Ajouter
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-list me-2"></i>
+                            Catégories de dépenses
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="categoriesBreakdown">
+                            <!-- Categories will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Expenses -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-history me-2"></i>
+                            Dépenses récentes
+                        </h5>
+                        <button class="btn btn-sm btn-outline-primary" id="exportBtn">
+                            <i class="fas fa-download me-1"></i>Exporter
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="expensesTable">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Catégorie</th>
+                                        <th>Montant</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="expensesTableBody">
+                                    <!-- Expenses will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Budget Alerts -->
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div id="budgetAlert" class="toast" role="alert">
+            <div class="toast-header">
+                <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                <strong class="me-auto">Alerte Budget</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="budgetAlertBody">
+                <!-- Alert message will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../js/script.js"></script>
+    <script>
+        // Budget Manager
+        class BudgetManager {
+            constructor() {
+                this.monthlyBudget = 600;
+                this.expenses = this.loadSampleExpenses();
+                this.categories = {
+                    logement: { name: 'Logement', color: '#0d6efd', icon: '🏠' },
+                    transport: { name: 'Transport', color: '#198754', icon: '🚗' },
+                    alimentation: { name: 'Alimentation', color: '#ffc107', icon: '🍽️' },
+                    loisirs: { name: 'Loisirs', color: '#dc3545', icon: '🎮' },
+                    fournitures: { name: 'Fournitures', color: '#6f42c1', icon: '📚' },
+                    sante: { name: 'Santé', color: '#fd7e14', icon: '🏥' },
+                    vetements: { name: 'Vêtements', color: '#20c997', icon: '👕' },
+                    autres: { name: 'Autres', color: '#6c757d', icon: '💼' }
+                };
+                this.init();
+            }
+
+            init() {
+                this.updateBudgetOverview();
+                this.renderExpensesTable();
+                this.renderCategoriesBreakdown();
+                this.setupCharts();
+                this.setupEventListeners();
+                this.checkBudgetAlerts();
+            }
+
+            loadSampleExpenses() {
+                return [
+                    { id: 1, amount: 200, category: 'logement', description: 'Loyer étudiant', date: '2025-01-01' },
+                    { id: 2, amount: 45, category: 'transport', description: 'Abonnement transport', date: '2025-01-02' },
+                    { id: 3, amount: 25, category: 'alimentation', description: 'Courses alimentaires', date: '2025-01-03' },
+                    { id: 4, amount: 15, category: 'loisirs', description: 'Cinéma', date: '2025-01-04' },
+                    { id: 5, amount: 30, category: 'fournitures', description: 'Livres universitaires', date: '2025-01-05' },
+                    { id: 6, amount: 80, category: 'alimentation', description: 'Restaurant universitaire', date: '2025-01-06' },
+                    { id: 7, amount: 20, category: 'transport', description: 'Essence', date: '2025-01-07' },
+                    { id: 8, amount: 35, category: 'vetements', description: 'Vêtements', date: '2025-01-08' }
+                ];
+            }
+
+            updateBudgetOverview() {
+                const totalSpent = this.expenses.reduce((sum, expense) => sum + expense.amount, 0);
+                const remaining = this.monthlyBudget - totalSpent;
+                const percentage = (totalSpent / this.monthlyBudget) * 100;
+                const dailyBudget = Math.floor(remaining / this.getDaysRemainingInMonth());
+
+                document.getElementById('totalBudget').textContent = `${this.monthlyBudget}€`;
+                document.getElementById('totalSpent').textContent = `${totalSpent}€`;
+                document.getElementById('remaining').textContent = `${remaining}€`;
+                document.getElementById('dailyBudget').textContent = `${dailyBudget}€`;
+                document.getElementById('budgetPercentage').textContent = `${Math.round(percentage)}%`;
+                document.getElementById('budgetProgressBar').style.width = `${percentage}%`;
+                
+                // Update progress bar color based on percentage
+                const progressBar = document.getElementById('budgetProgressBar');
+                progressBar.className = 'progress-bar';
+                if (percentage > 90) {
+                    progressBar.classList.add('bg-danger');
+                } else if (percentage > 75) {
+                    progressBar.classList.add('bg-warning');
+                } else {
+                    progressBar.classList.add('bg-success');
+                }
+            }
+
+            getDaysRemainingInMonth() {
+                const today = new Date();
+                const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+                return lastDay.getDate() - today.getDate();
+            }
+
+            renderExpensesTable() {
+                const tbody = document.getElementById('expensesTableBody');
+                tbody.innerHTML = '';
+
+                this.expenses.sort((a, b) => new Date(b.date) - new Date(a.date)).forEach(expense => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${new Date(expense.date).toLocaleDateString('fr-FR')}</td>
+                        <td>${expense.description}</td>
+                        <td>
+                            <span class="badge" style="background-color: ${this.categories[expense.category].color}">
+                                ${this.categories[expense.category].icon} ${this.categories[expense.category].name}
+                            </span>
+                        </td>
+                        <td><strong>${expense.amount}€</strong></td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-danger" onclick="budgetManager.deleteExpense(${expense.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            }
+
+            renderCategoriesBreakdown() {
+                const container = document.getElementById('categoriesBreakdown');
+                container.innerHTML = '';
+
+                const categoryTotals = {};
+                this.expenses.forEach(expense => {
+                    categoryTotals[expense.category] = (categoryTotals[expense.category] || 0) + expense.amount;
+                });
+
+                Object.keys(this.categories).forEach(categoryKey => {
+                    const total = categoryTotals[categoryKey] || 0;
+                    const percentage = (total / this.monthlyBudget) * 100;
+                    
+                    const categoryDiv = document.createElement('div');
+                    categoryDiv.className = 'mb-3';
+                    categoryDiv.innerHTML = `
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>${this.categories[categoryKey].icon} ${this.categories[categoryKey].name}</span>
+                            <strong>${total}€</strong>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: ${percentage}%; background-color: ${this.categories[categoryKey].color}"></div>
+                        </div>
+                    `;
+                    container.appendChild(categoryDiv);
+                });
+            }
+
+            setupCharts() {
+                // Budget Chart
+                const budgetCtx = document.getElementById('budgetChart').getContext('2d');
+                new Chart(budgetCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Dépensé', 'Restant'],
+                        datasets: [{
+                            data: [
+                                this.expenses.reduce((sum, expense) => sum + expense.amount, 0),
+                                this.monthlyBudget - this.expenses.reduce((sum, expense) => sum + expense.amount, 0)
+                            ],
+                            backgroundColor: ['#dc3545', '#198754']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'Répartition du Budget'
+                            }
+                        }
+                    }
+                });
+
+                // Category Chart
+                const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+                const categoryTotals = {};
+                this.expenses.forEach(expense => {
+                    categoryTotals[expense.category] = (categoryTotals[expense.category] || 0) + expense.amount;
+                });
+
+                new Chart(categoryCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: Object.keys(categoryTotals).map(key => this.categories[key].name),
+                        datasets: [{
+                            data: Object.values(categoryTotals),
+                            backgroundColor: Object.keys(categoryTotals).map(key => this.categories[key].color)
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'Dépenses par Catégorie'
+                            }
+                        }
+                    }
+                });
+            }
+
+            setupEventListeners() {
+                // Add expense form
+                document.getElementById('expenseForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.addExpense();
+                });
+
+                // Export button
+                document.getElementById('exportBtn').addEventListener('click', () => {
+                    this.exportExpenses();
+                });
+
+                // Set default date to today
+                document.getElementById('expenseDate').valueAsDate = new Date();
+            }
+
+            addExpense() {
+                const newExpense = {
+                    id: Date.now(),
+                    amount: parseFloat(document.getElementById('expenseAmount').value),
+                    category: document.getElementById('expenseCategory').value,
+                    description: document.getElementById('expenseDescription').value,
+                    date: document.getElementById('expenseDate').value
+                };
+
+                this.expenses.push(newExpense);
+                this.updateBudgetOverview();
+                this.renderExpensesTable();
+                this.renderCategoriesBreakdown();
+                this.checkBudgetAlerts();
+
+                // Reset form
+                document.getElementById('expenseForm').reset();
+                document.getElementById('expenseDate').valueAsDate = new Date();
+
+                showToast('Dépense ajoutée avec succès!', 'success');
+            }
+
+            deleteExpense(id) {
+                if (confirm('Êtes-vous sûr de vouloir supprimer cette dépense ?')) {
+                    this.expenses = this.expenses.filter(expense => expense.id !== id);
+                    this.updateBudgetOverview();
+                    this.renderExpensesTable();
+                    this.renderCategoriesBreakdown();
+                    showToast('Dépense supprimée', 'info');
+                }
+            }
+
+            checkBudgetAlerts() {
+                const totalSpent = this.expenses.reduce((sum, expense) => sum + expense.amount, 0);
+                const percentage = (totalSpent / this.monthlyBudget) * 100;
+
+                if (percentage > 90) {
+                    this.showBudgetAlert('Attention ! Vous avez dépassé 90% de votre budget mensuel.', 'danger');
+                } else if (percentage > 75) {
+                    this.showBudgetAlert('Vous avez atteint 75% de votre budget mensuel.', 'warning');
+                }
+            }
+
+            showBudgetAlert(message, type) {
+                const alertElement = document.getElementById('budgetAlert');
+                const alertBody = document.getElementById('budgetAlertBody');
+                
+                alertBody.textContent = message;
+                alertElement.className = `toast bg-${type} text-white`;
+                
+                const toast = new bootstrap.Toast(alertElement);
+                toast.show();
+            }
+
+            exportExpenses() {
+                const csvContent = "data:text/csv;charset=utf-8," 
+                    + "Date,Description,Catégorie,Montant\n"
+                    + this.expenses.map(expense => 
+                        `${expense.date},${expense.description},${this.categories[expense.category].name},${expense.amount}€`
+                    ).join("\n");
+
+                const encodedUri = encodeURI(csvContent);
+                const link = document.createElement("a");
+                link.setAttribute("href", encodedUri);
+                link.setAttribute("download", "expenses.csv");
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                showToast('Dépenses exportées avec succès!', 'success');
+            }
+        }
+
+        // Initialize Budget Manager
+        let budgetManager;
+        document.addEventListener('DOMContentLoaded', () => {
+            budgetManager = new BudgetManager();
+        });
+    </script>
+</body>
+</html>
